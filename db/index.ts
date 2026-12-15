@@ -3,5 +3,14 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
 
-const client = postgres(process.env.DATABASE_URL ?? "", { prepare: false });
-export const db = drizzle(client, { schema });
+function connect(url: string) {
+  return drizzle(postgres(url, { prepare: false, max: 1, idle_timeout: 20 }), { schema });
+}
+
+let database: ReturnType<typeof connect> | undefined;
+
+export function db() {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("Set DATABASE_URL before using the workspace.");
+  return (database ??= connect(url));
+}

@@ -1,0 +1,527 @@
+.welcome {
+  width: 100%;
+  margin: auto;
+  padding: clamp(36px, 7vh, 84px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+  gap: clamp(44px, 6.6vw, 94px);
+  align-items: center;
+  letter-spacing: -0.012em;
+  font-size: 14px;
+}
+.personalize h1 {
+  font-size: clamp(30px, 3.3vw, 42px);
+  letter-spacing: -0.048em;
+  font-weight: 570;
+}
+.personalize > p {
+  font-size: 16px;
+  line-height: 1.52;
+  color: var(--muted);
+  margin: 12px 0 30px;
+  max-width: 390px;
+  text-wrap: pretty;
+}
+.signup-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 14px;
+}
+.signup-fields label,
+.personalize legend {
+  font-size: 13px;
+  font-weight: 550;
+}
+.signup-fields input,
+.mobile-step select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  font-size: 15px;
+  background: white;
+  font-weight: 420;
+  padding: 10px 12px;
+  border: 1px solid #ccd1d9;
+  border-radius: 6px;
+  margin-top: 7px;
+  box-shadow: 0 1px 2px #14253808;
+}
+.personalize fieldset {
+  border: none;
+  padding: 0;
+  margin: 23px 0 0;
+  min-width: 0;
+}
+.personalize legend {
+  margin-bottom: 9px;
+  padding: 0;
+}
+.personalize fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 480;
+  cursor: pointer;
+  padding: 15px 14px;
+  border: 1px solid #dce0e6;
+  position: relative;
+}
+.personalize fieldset label:first-of-type {
+  border-radius: 7px 7px 0 0;
+}
+.personalize fieldset label:last-child {
+  border-radius: 0 0 7px 7px;
+}
+.personalize fieldset label + label {
+  margin-top: -1px;
+}
+.personalize fieldset svg {
+  color: #596679;
+}
+
+.personalize fieldset label:has(:checked) {
+  background: #f1f6fc;
+  border-color: #9aafc9;
+  z-index: 1;
+  color: #1b3657;
+}
+.personalize fieldset label:has(:checked) svg {
+  color: inherit;
+}
+.personalize input[type="radio"] {
+  margin: 0 0 0 auto;
+  width: 16px;
+  height: 16px;
+  accent-color: #244268;
+}
+.builder-tools,
+.builder-tools button,
+.output-bar,
+.output-bar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.builder-tools {
+  margin-top: 25px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.builder-tools button {
+  min-height: 43px;
+}
+.copy-content {
+  justify-content: center;
+  background: linear-gradient(#263649, #192738);
+  color: white;
+  min-width: 142px;
+  border-radius: 6px;
+  padding: 10px 17px;
+  box-shadow:
+    inset 0 0 0 1px #172336,
+    inset 0 2px 0 #ffffff26,
+    0 2px 3px #1b26361c;
+}
+.copy-content > span {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+}
+.signup-fields input:focus-visible,
+.mobile-step select:focus-visible {
+  outline: none;
+  border-color: #6083ad;
+  box-shadow: 0 0 0 3px #426c9f21;
+}
+.welcome button {
+  touch-action: manipulation;
+}
+@media (hover: hover) and (pointer: fine) {
+  .copy-content:hover,
+  .welcome .mail-action:hover {
+    filter: brightness(1.14);
+  }
+  .signup-fields input:not(:focus):hover {
+    border-color: #9eacbe;
+  }
+  .personalize fieldset label:not(:has(:checked)):hover {
+    background: #f8f9fb;
+  }
+  .reset-email:hover,
+  .output-bar button:hover {
+    color: var(--ink);
+  }
+}
+
+.builder-tools textarea {
+  order: 3;
+  width: 100%;
+  height: 130px;
+}
+.reset-email {
+  color: var(--muted);
+}
+
+.output-bar {
+  gap: 20px;
+}
+.output-bar button {
+  white-space: nowrap;
+  padding: 0;
+  min-height: 56px;
+  color: #626c7c;
+  position: relative;
+}
+.output-bar button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.output-bar [aria-pressed="true"]::after {
+  content: "";
+  height: 2px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  background: currentColor;
+}
+.output-bar .replay {
+  margin-left: auto;
+  font-size: 12px;
+  gap: 6px;
+}
+.letter[aria-hidden="true"] {
+  visibility: hidden;
+}
+.envelope {
+  padding: 19px 27px;
+}
+.mail-subject {
+  font-weight: 580;
+  font-size: 18px;
+  letter-spacing: -0.028em;
+  line-height: 1.3;
+}
+.mail-sender {
+  display: flex;
+  align-items: center;
+  font-weight: 530;
+  white-space: nowrap;
+  gap: 7px;
+  margin-top: 7px;
+  font-size: 13px;
+}
+.mail-sender svg {
+  flex-shrink: 0;
+}
+.mail-sender > span {
+  color: var(--muted);
+  font-weight: 410;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 2px;
+  margin: -2px;
+  min-width: 0;
+}
+.letter-content {
+  padding: 29px 28px 27px;
+}
+.letter h2 {
+  font:
+    500 33px/1.08 "Newsreader Variable",
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin-bottom: 9px;
+}
+.letter p {
+  font-size: 15px;
+  line-height: 1.56;
+  color: #383f4b;
+  text-wrap: pretty;
+}
+.destination {
+  margin-top: 20px;
+}
+.signoff {
+  display: flex;
+  align-items: center;
+  margin-top: 21px;
+  min-height: 22px;
+}
+.address {
+  color: #334e72;
+  font-size: 12px;
+  line-height: 1.45;
+  background: #edf2f8;
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px #edf2f8;
+  user-select: all;
+}
+.letter .signature {
+  font-size: 14px;
+  color: #545e6f;
+}
+.source {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #182434;
+  color: #ecf0f6;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.code-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 520;
+  font-size: 12px;
+  background: #202f43;
+  padding: 13px 19px;
+}
+.code-caption span {
+  font-weight: 430;
+  color: #b7c6da;
+}
+.source pre {
+  font:
+    12px/1.55 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  margin: 0;
+  padding: 15px 19px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  flex: 1;
+  scrollbar-color: #708099 transparent;
+  scrollbar-width: thin;
+}
+.source pre:focus-visible {
+  outline-offset: -3px;
+  outline-color: #accbff;
+}
+.source code {
+  font: inherit;
+}
+.code-line {
+  display: block;
+  padding-left: 2ch;
+  text-indent: -2ch;
+  min-height: 1lh;
+}
+.code-line:has(.property) {
+  padding-left: 6ch;
+  text-indent: -6ch;
+}
+.source .keyword {
+  color: #f9bb99;
+}
+.source .property {
+  color: #a9d2fc;
+}
+.source .literal {
+  color: #b1e2c8;
+}
+.source p {
+  padding: 13px 19px;
+  background: white;
+  color: #485668;
+  font-size: 12.5px;
+}
+.mobile-step {
+  display: none;
+}
+.welcome:has(input[name="firstName"]:focus) .personal-name,
+.welcome:has(input[name="workspace"]:focus) .personal-workspace {
+  background: #e4efff;
+  color: #1a4284;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px #e4efff;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes confirm-copy {
+  from {
+    opacity: 0.35;
+    transform: translateY(1px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .welcome button {
+    transition:
+      transform 140ms var(--ease-out),
+      color 140ms ease,
+      filter 140ms ease;
+  }
+  .welcome button:active {
+    transform: scale(0.97);
+  }
+  .copy-content > [data-copied="true"],
+  .address {
+    animation: confirm-copy 150ms var(--ease-out);
+  }
+  .personalize fieldset label,
+  .signup-fields input {
+    transition:
+      background-color 130ms ease,
+      border-color 130ms ease,
+      box-shadow 130ms ease;
+  }
+  .envelope,
+  .welcome .landscape,
+  .letter h2,
+  .instructions > p,
+  .welcome .mail-action,
+  .signoff {
+    animation: assemble 320ms var(--ease-out) backwards;
+  }
+  .welcome .landscape {
+    animation-delay: 65ms;
+  }
+  .letter h2 {
+    animation-delay: 130ms;
+  }
+  .instructions > p {
+    animation-delay: 190ms;
+  }
+  .welcome .mail-action {
+    animation-delay: 245ms;
+  }
+  .signoff {
+    animation-delay: 295ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .output-bar .replay {
+    display: none;
+  }
+}
+@media (min-width: 851px) and (max-width: 1080px) {
+  .envelope,
+  .letter-content {
+    padding: 22px;
+  }
+  .personalize h1 {
+    font-size: 3.48vw;
+  }
+}
+@media (max-width: 850px) {
+  .welcome {
+    max-width: 530px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 24px 0 32px;
+  }
+  .personalize {
+    display: contents;
+  }
+  .personalize > p {
+    margin: 8px 0 19px;
+    max-width: none;
+    font-size: 15px;
+  }
+  .signup-fields input {
+    font-size: 16px;
+  }
+  .personalize fieldset {
+    display: none;
+  }
+  .mobile-step {
+    display: block;
+    font-size: 13px;
+    font-weight: 550;
+    margin: 15px 0 20px;
+  }
+  .mobile-step select {
+    font-size: 16px;
+    padding: 9px 10px;
+    box-shadow: none;
+    min-height: 43px;
+  }
+  .builder-tools {
+    order: 1;
+    margin-top: 17px;
+  }
+  .output {
+    padding: 0 12px 12px;
+  }
+  .output-bar {
+    gap: 14px;
+    padding: 0 3px;
+  }
+  .output-bar button {
+    min-height: 50px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .envelope {
+    padding: 12px 17px;
+  }
+  .mail-subject {
+    font-size: 16px;
+  }
+  .mail-sender {
+    margin-top: 5px;
+    font-size: 12px;
+  }
+  .welcome .landscape {
+    width: 100%;
+    max-height: 78px;
+  }
+  .signoff {
+    margin-top: 16px;
+  }
+  .letter-content {
+    padding: 19px 18px;
+  }
+  .letter h2 {
+    font-size: 29px;
+  }
+  .letter p {
+    font-size: 14px;
+  }
+  .destination {
+    margin-top: 14px;
+  }
+  .source {
+    position: relative;
+  }
+  .letter[aria-hidden="true"] {
+    display: none;
+  }
+  .source pre {
+    overflow: visible;
+  }
+  .source pre,
+  .code-caption,
+  .source p {
+    padding: 11px 14px;
+  }
+}
+@media (max-width: 355px) {
+  .output-bar {
+    gap: 10px;
+  }
+  .output-bar .replay svg {
+    display: none;
+  }
+  .welcome h1 {
+    font-size: 27px;
+  }
+}

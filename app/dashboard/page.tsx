@@ -1,25 +1,24 @@
 import { auth } from "@clerk/nextjs/server";
-import { eq } from "drizzle-orm";
-import { db } from "@/db";
-import { projects } from "@/db/schema";
-import { createProject } from "../actions";
+import { firstProject } from "@/lib/onboarding";
+import { ProjectForm } from "./project-form";
 
 export default async function Dashboard() {
   const { userId } = await auth.protect();
-  const [project] = await db.select().from(projects).where(eq(projects.userId, userId));
+  const project = await firstProject(userId);
   return (
-    <main>
-      <h1>{project ? project.name : "Create your first project"}</h1>
-      {project ? (
-        project.synced ? <p>Your project is ready. Your onboarding reminders have stopped.</p> :
-        <form action={createProject}><p>Your project is saved. Finish syncing your onboarding status.</p><button type="submit">Retry sync</button></form>
-      ) : (
-        <form action={createProject}>
-          <label htmlFor="name">Project name</label>
-          <input id="name" name="name" required maxLength={100} />
-          <button type="submit">Create project</button>
-        </form>
-      )}
+    <main className="workspace">
+      <div className="eyebrow">
+        <i /> Your workspace
+      </div>
+      <h1>{project?.name ?? "Create your first project."}</h1>
+      <p>
+        {!project
+          ? "Once you create a project, we’ll skip any upcoming onboarding reminder."
+          : project.synced
+            ? "Your project is ready. Your onboarding is complete."
+            : "Your project is saved. Sync it with Loops to stop the reminder."}
+      </p>
+      {!project?.synced && <ProjectForm key={project?.userId ?? "new"} retry={Boolean(project)} />}
     </main>
   );
 }

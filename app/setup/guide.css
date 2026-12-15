@@ -1,0 +1,387 @@
+.guide {
+  width: 100%;
+  margin: 0 auto auto;
+  padding: clamp(44px, 8vh, 92px) 0;
+  scroll-margin-top: 100px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(44px, 6.6vw, 94px);
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+.guide h1 {
+  font-size: clamp(28px, 3.05vw, 38px);
+  font-weight: 570;
+  letter-spacing: -0.048em;
+}
+.guide-choice {
+  display: flex;
+  gap: 24px;
+  margin: 16px 0 30px;
+  border-bottom: 1px solid var(--rule);
+}
+.guide-choice button {
+  padding: 0;
+  min-height: 46px;
+  margin-bottom: -1px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 520;
+  border-bottom: 2px solid transparent;
+}
+.guide-choice button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: currentColor;
+}
+.guide ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide li {
+  position: relative;
+  padding-left: 40px;
+}
+.steps li {
+  counter-increment: step;
+}
+.steps li + li {
+  margin-top: 26px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eef1f5;
+  color: #35435a;
+  font-size: 13px;
+  font-weight: 570;
+}
+.steps h2,
+.sequence strong {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+}
+.steps p,
+.sequence p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.steps a {
+  color: #254e8a;
+  text-decoration-color: #b0c3dc;
+}
+.guide code,
+.env-example {
+  font:
+    0.88em/1.5 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  letter-spacing: -0.02em;
+  color: #303e51;
+}
+.env-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 13px 0 0;
+  padding: 11px 12px 11px 15px;
+  font-size: 12px;
+  line-height: 1.7;
+  border-radius: 7px;
+  background: #f6f7f9;
+  border: 1px solid #e5e8ec;
+}
+.env-example + p {
+  margin-top: 12px;
+}
+.env-example pre {
+  white-space: pre-wrap;
+  margin: 0;
+  font: inherit;
+  min-width: 0;
+}
+.copy-env {
+  align-self: start;
+  padding: 6px;
+  margin: -4px;
+  color: #566171;
+  font:
+    500 12px "Geist Variable",
+    sans-serif;
+}
+.copy-snippet {
+  margin: 10px 0 0;
+  padding: 7px 11px;
+  border-radius: 6px;
+  border: 1px solid #d6dbe1;
+  box-shadow: 0 1px 2px #1520330a;
+  font-size: 13px;
+  font-weight: 520;
+  min-width: 152px;
+}
+.copy-snippet > span {
+  justify-content: center;
+}
+.copy-snippet > span,
+.copy-env > span,
+.specimen-bar,
+.specimen-bar span,
+.specimen-bar label,
+.proof-action,
+.proof-action small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.steps button svg {
+  width: 14px;
+}
+.steps textarea {
+  width: 100%;
+  min-height: 68px;
+}
+.guide .specimen {
+  padding: 0 22px 22px;
+  position: sticky;
+  top: 24px;
+}
+.specimen-bar {
+  justify-content: space-between;
+  min-height: 56px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.specimen-bar label {
+  min-height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 470;
+}
+.specimen-bar input {
+  appearance: none;
+  margin: 0;
+  width: 30px;
+  padding: 3px;
+  border-radius: 15px;
+  background: #a0a9b5;
+  cursor: pointer;
+}
+.specimen-bar input::before {
+  display: block;
+  content: "";
+  background: white;
+  box-shadow: 0 1px 2px #151c2740;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.specimen-bar input:checked {
+  background: #243c57;
+}
+.specimen-bar input:checked::before {
+  transform: translateX(12px);
+}
+.proof-subject {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  place-items: center start;
+  min-height: 62px;
+  padding: 15px 24px;
+  gap: 18px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.proof-subject span {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.proof-body {
+  padding: 28px 24px;
+}
+.proof-body h2 {
+  font:
+    500 32px/1.12 "Newsreader Variable",
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.proof-body p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #383f4b;
+}
+.proof-body p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 24px;
+}
+.proof code {
+  font-size: 13px;
+  display: inline-block;
+  max-width: 100%;
+  background: #edf2fa;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #2b5083;
+  vertical-align: middle;
+}
+.proof-body h2 code {
+  vertical-align: 3px;
+}
+.proof-action {
+  margin-top: 23px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.proof-action span code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.proof-action small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.proof-action svg {
+  flex-shrink: 0;
+}
+.guide .sequence {
+  padding: 26px;
+}
+.sequence li {
+  padding: 1px 0 1px 50px;
+}
+.sequence li:not(:last-child) {
+  padding-bottom: 25px;
+}
+.sequence li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 2px;
+  left: 15px;
+  width: 1px;
+  background: #d3dbe6;
+}
+.sequence svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: content-box;
+  padding: 7px;
+  color: #304b70;
+  background: #eef3f9;
+  border-radius: 7px;
+}
+.sequence b {
+  font-weight: 550;
+}
+.sequence p {
+  font-size: 14px;
+  margin-top: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .copy-snippet:hover {
+    background: #f6f7f9;
+  }
+  .steps a:hover {
+    text-decoration-color: currentColor;
+  }
+  .guide-choice button:hover,
+  .copy-env:hover {
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .specimen-bar input::before {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .steps button {
+    transition:
+      transform 140ms ease-out,
+      background-color 140ms ease;
+  }
+  .steps button:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 850px) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 540px;
+    gap: 0;
+    padding: 32px 0;
+  }
+  .guide .specimen {
+    position: static;
+    margin-top: 24px;
+  }
+  .guide-copy,
+  .guide .steps {
+    display: contents;
+  }
+  .guide:has(.proof-body) .steps li + li {
+    order: 1;
+  }
+}
+@media (max-width: 520px) {
+  .guide h1 {
+    font-size: clamp(26px, 7.9vw, 32px);
+  }
+  .guide-choice {
+    margin: 10px 0 22px;
+    gap: 16px;
+  }
+  .guide-choice button {
+    font-size: 13px;
+  }
+  .guide li {
+    padding-left: 32px;
+  }
+  .steps li + li {
+    margin-top: 20px;
+  }
+  .steps p {
+    font-size: 14px;
+  }
+  .guide .specimen {
+    padding: 0 12px 12px;
+  }
+  .specimen-bar {
+    font-size: 12px;
+    min-height: 48px;
+  }
+  .proof-subject,
+  .proof-body,
+  .guide .sequence {
+    padding: 18px;
+  }
+  .sequence li {
+    padding-left: 42px;
+  }
+  .env-example {
+    margin-left: -32px;
+  }
+  .copy-env,
+  .copy-snippet {
+    min-height: 40px;
+  }
+}

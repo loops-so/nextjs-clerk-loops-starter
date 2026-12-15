@@ -1,30 +1,81 @@
-# Next.js, Clerk and Loops starter
+# Onboarding emails with Next.js, Clerk and Loops
 
-A signed-in user creates their first project. Clerk verifies the account, Postgres records the first project, and Loops sends a welcome email and a three-day reminder to users who still need to activate.
+Send a welcome email when someone signs up. Three days later, remind them only if they haven’t created a project.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Floops-so%2Fnextjs-clerk-loops-starter&env=NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,CLERK_SECRET_KEY,CLERK_WEBHOOK_SIGNING_SECRET,DATABASE_URL,LOOPS_API_KEY)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Floops-so%2Fnextjs-clerk-loops-starter)
 
-## Configure the application
+![Project Desk onboarding starter](app/opengraph-image.png)
 
-Use Node.js 22 or later. Create a Postgres database and a Clerk application with verified email sign-up. Set the following variables in your local environment or Vercel project settings. Only the Clerk publishable key belongs in the browser.
+## Try the builder
 
-| Variable | Where to get it |
+[Open Project Desk](https://nextjs-clerk-loops-starter.vercel.app) or run it locally with Node.js 22 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+At [localhost:3000](http://localhost:3000), change the name, workspace and first action. Choose **Loops code** to copy a matching TypeScript example. The builder runs without credentials and sends nothing.
+
+For a single transactional welcome email, follow the [template guide](https://nextjs-clerk-loops-starter.vercel.app/setup#template). Only that example uses `WELCOME_EMAIL_ID`. For a welcome email and a conditional reminder, use the Clerk workflow below. Choose one welcome email per signup.
+
+## Connect your accounts
+
+For real signups, copy `.env.example` to `.env.local` and fill in the five values in this table. Use a separate Clerk app, Postgres database and Loops workspace for testing. Only the publishable key goes in the browser.
+
+| Variable | Value |
 | --- | --- |
-| NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY | Clerk dashboard, API keys |
-| CLERK_SECRET_KEY | Clerk dashboard, API keys |
-| CLERK_WEBHOOK_SIGNING_SECRET | Signing secret for this app's Clerk webhook endpoint |
-| DATABASE_URL | Postgres connection string |
-| LOOPS_API_KEY | Loops workspace API key with contacts and events access |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Publishable key from [Clerk](https://dashboard.clerk.com/) |
+| `CLERK_SECRET_KEY` | Secret key from the same Clerk app |
+| `CLERK_WEBHOOK_SIGNING_SECRET` | Signing secret for the endpoint below |
+| `DATABASE_URL` | Postgres connection string for this environment |
+| `LOOPS_API_KEY` | Server-side [Loops API key](https://app.loops.so/settings?page=api) with permission to update contacts and send events |
 
-Run `npm install`. With `DATABASE_URL` exported to the shell, run `npm run db:migrate` against the database used by the deployment. Then run `npm run dev`. Use `npm run build` to verify compilation. For Vercel, use the Next.js preset with the repository root as the project directory.
+1. **Create the tables.** Run `npm run db:migrate` from the repository root. The command reads `.env.local`. An existing shell variable takes precedence. Check the target database before running it.
+2. **Configure Clerk.** Require email verification at signup. Create a webhook for `user.created` at `https://your-host/api/webhooks/clerk`. For local development, expose the route through an HTTPS tunnel. Copy the endpoint signing secret into your environment.
+3. **Configure Loops.** Verify your sending domain. Create a **Date** contact property named `onboardingCompletedAt` and an event named `userSignedUp`. Use this app as the only source of that signup event.
+4. **Build the workflow.** Use the steps below. Link both emails to your deployment’s `/dashboard` page. Check sender details, consent, mailing list eligibility and unsubscribe settings before selecting **Start**.
+5. **Restart or redeploy.** Select **Sign up** on the home page to create a test account. Open **Workspace** to create a project.
 
-## Connect Clerk and Loops
+### Loops workflow
 
-1. Register the HTTPS URL of `/api/webhooks/clerk` in Clerk. Subscribe to `user.created` and copy the endpoint signing secret into the server environment. For local development, use an HTTPS tunnel to your dev server. Use this endpoint as the sole source of the signup event.
-2. In Loops, verify your sending domain. Create a date contact property named `onboardingCompletedAt` and an event named `userSignedUp`.
-3. Create a workflow triggered by `userSignedUp`. Add a welcome email, a three-day timer, then an audience filter where `onboardingCompletedAt` is empty. Set its scope to **All following nodes**. Add the reminder after that filter. Before selecting **Start**, configure the sender, unsubscribe link and audience eligibility according to your signup consent policy.
-4. Sign up two test users in your own test environment. Create a first project for one of them. Confirm the date is set only for the activated user. Replaying a successful Clerk delivery should leave one welcome event. After the timer, only the inactive, eligible user should receive the reminder.
+| Step | Setting |
+| --- | --- |
+| Event received | `userSignedUp`, once per contact |
+| Send email | Welcome the user and link to the workspace |
+| Timer | Wait 3 days |
+| Audience filter | `onboardingCompletedAt` is empty. Apply to **All following nodes** |
+| Send email | Remind the user to create their first project |
 
-Clerk retries a failed webhook. The app records successful signup delivery by Clerk user ID and supplies the same Loops idempotency key for concurrent retries. If activation sync fails, the project stays saved. Reload the dashboard and select **Retry sync** to send its original creation time. Resolve a failed sync before the reminder comes due.
+Put the filter **after** the timer so it sees projects created during the wait. The workflow handles timing. The app needs no scheduled job.
 
-[Clerk integration](https://loops.so/docs/integrations/clerk) · [Next.js guide](https://loops.so/docs/guides/nextjs) · [Onboarding completion recipe](https://loops.so/docs/guides/onboarding-completion)
+### Database changes
+
+`npm run db:migrate` applies the checked-in migrations. If you change [the schema](db/schema.ts), install `drizzle-kit` as a dev dependency and run `npx drizzle-kit generate --dialect=postgresql --schema=./db/schema.ts`. Review the generated SQL before applying it.
+
+### What to verify
+
+Run `npm test` for the migration, webhook and sync tests. They use disposable in-memory Postgres and stub Loops responses. Run `npm run build` to check production compilation.
+
+For a delivery test, use two fresh addresses you control. In a separate test workflow, shorten the timer to a few minutes. Restore three days before launch.
+
+| Action | Expected result |
+| --- | --- |
+| Sign up both users | Each gets one welcome email |
+| Replay a successful delivery in Clerk | No second signup event for that user |
+| Create a project for one user | Only that contact has a completion date |
+| Let the timer expire | Only the eligible user without a project gets a reminder |
+
+### How retries work
+
+The [Clerk webhook](app/api/webhooks/clerk/route.ts) checks the signature and the primary email’s verification status. The [onboarding code](lib/onboarding.ts) sends [one event](https://loops.so/docs/api-reference/send-event) with the verified email, Clerk user ID and a stable idempotency key. Loops creates or updates the contact as part of that request. A failed sync returns HTTP 503 so Clerk can retry.
+
+Only a confirmed event creates a receipt. If Loops returns 409 without a receipt, the app logs the webhook delivery ID and returns 503. A previous request may still be in flight or may have failed after reserving the key. Check the contact’s event history before replaying the webhook. [Loops recognizes the same key for 24 hours](https://loops.so/docs/api-reference/send-event). A later retry can create another event, so set the workflow to run once per contact.
+
+Postgres keeps one first project per Clerk user. If Loops is unavailable, the dashboard shows **Retry sync**. Retrying sends the original creation time. Until that update succeeds, the user may still receive a reminder. Monitor failed syncs in production.
+
+### Deploy on Vercel
+
+Import the repository with the Next.js preset. Use the root directory, `npm ci` and `npm run build`. Until all five variables are set, the builder works and the webhook returns HTTP 503. To enable signup, configure the five variables for the target environment, migrate that database, use the deployed URL for Clerk’s webhook and redeploy. If you use deployment protection, make sure Clerk can reach the endpoint. Keep preview deployments separate from production credentials.
+
+[Next.js guide](https://loops.so/docs/guides/nextjs) · [Clerk integration](https://loops.so/docs/integrations/clerk) · [Onboarding completion recipe](https://loops.so/docs/guides/onboarding-completion)

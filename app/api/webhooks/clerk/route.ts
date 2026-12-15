@@ -1,15 +1,12 @@
 import type { NextRequest } from "next/server";
-
 import { verifyWebhook } from "@clerk/nextjs/webhooks";
 import { APIError } from "loops";
-import { eq } from "drizzle-orm";
-import { db } from "@/db";
-import { welcomes } from "@/db/schema";
-import { loops } from "@/lib/loops";
+import { isConfigured } from "@/lib/config";
+import { welcome } from "@/lib/onboarding";
 
 export async function POST(request: NextRequest) {
-  if (!process.env.CLERK_WEBHOOK_SIGNING_SECRET) {
-    return new Response("Webhook signing is not configured", { status: 503 });
+  if (!isConfigured()) {
+    return new Response("Webhook is not configured", { status: 503 });
   }
   let event;
   try {
@@ -20,24 +17,16 @@ export async function POST(request: NextRequest) {
   if (event.type !== "user.created") return new Response(null, { status: 204 });
   const { id: userId, email_addresses, primary_email_address_id } = event.data;
   const primary = email_addresses.find((address) => address.id === primary_email_address_id);
-  if (!primary || primary.verification?.status !== "verified") {
-    return new Response(null, { status: 204 });
-  }
+  if (primary?.verification?.status !== "verified") return new Response(null, { status: 204 });
 
-  const [sent] = await db.select().from(welcomes).where(eq(welcomes.userId, userId));
-  if (!sent) {
-    const client = loops();
-    const email = primary.email_address;
-    await client.updateContact({ email, userId });
-    try {
-      await client.sendEvent({
-        email, userId, eventName: "userSignedUp",
-        headers: { "Idempotency-Key": `signup:${userId}` },
-      });
-    } catch (error) {
-      if (!(error instanceof APIError && error.statusCode === 409)) throw error;
-    }
-    await db.insert(welcomes).values({ userId }).onConflictDoNothing();
+  try {
+    await welcome({ userId, email: primary.email_address });
+  } catch (error) {
+    console.error("Signup sync failed", {
+      delivery: request.headers.get("svix-id"),
+      status: error instanceof APIError ? error.statusCode : "unconfirmed",
+    });
+    return new Response("Could not sync signup", { status: 503 });
   }
   return new Response(null, { status: 204 });
 }
