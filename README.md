@@ -6,6 +6,10 @@ Send a welcome email when someone signs up. Three days later, remind them only i
 
 ![Project Desk onboarding starter](app/opengraph-image.png)
 
+## Add email to an existing app
+
+For another Next.js project, see [a standalone email example](examples/email.md). It covers a receipt, a workflow that stops on completion and a campaign draft. You can read or copy the guide without installing this starter. It assumes a server-only module in Next.js. If your project lacks the marker package, install `server-only` along with `loops`. Keep each app's credentials and template IDs in its own environment.
+
 ## Try the builder
 
 [Open Project Desk](https://nextjs-clerk-loops-starter.vercel.app) or run it locally with Node.js 22 or later.
