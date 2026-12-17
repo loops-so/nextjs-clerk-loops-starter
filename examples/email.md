@@ -6,6 +6,8 @@ This optional example uses [Loops](https://loops.so/docs) for individual service
 
 Use `npm install loops@8.1.0`. Keep `LOOPS_API_KEY` on the server. Verify a sending domain before going live. The receipt needs a published transactional template with an `orderId` text variable. An editor can update the message in Loops.
 
+The example imports `server-only`. If your project doesn’t already have it, run `npm install server-only` alongside the SDK.
+
 ```ts
 import "server-only";
 import { LoopsClient } from "loops";
@@ -50,6 +52,10 @@ export function email(apiKey: string) {
 - **Broadcast.** Choose a reviewed mailing list and one complete segment. Open the returned draft URL to add content, check the audience and schedule it in Loops. Keep opt-outs intact.
 
 Await each operation.
+
+For follow-ups, keep the subscriber’s `userId` stable. If they change their email address, [update that contact](https://loops.so/docs/api-reference/update-contact) with the same ID and the new verified address.
+
+Use an opaque key such as a random UUID. Keep email addresses and other personal data out of the key.
 
 Save a unique request key of 1 to 100 printable ASCII characters without spaces for each receipt and each event. Record the original request and outcome without credentials. If a retry is safe and still needed, reuse that key and payload within 24 hours.
 
