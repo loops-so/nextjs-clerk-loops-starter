@@ -55,7 +55,7 @@ Save a unique request key of 1 to 100 printable ASCII characters without spaces 
 
 After a timeout, a duplicate-key `409` or an unclear error, pause retries and check the original outcome. Even a `400` can follow a queued send. A `409` only tells you the key is reserved. Never switch keys to bypass a conflict. Keep unresolved requests for review beyond 24 hours. Key expiry does not make a resend safe.
 
-If Loops rejects a template or its variables, first confirm that the email never entered the queue. Then correct the payload and save a new key for that request.
+If Loops rejects a receipt, first confirm that the email never entered the queue. Then fix the issue, such as an unpublished template, invalid variables or an unverified domain, and save a new key for the corrected request.
 
 Confirm delivery separately. If a campaign request times out, check for an existing draft before creating another one.
 
