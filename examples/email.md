@@ -49,6 +49,12 @@ export function email(apiKey: string) {
 - **Automated follow-ups.** For an existing subscriber, create the boolean contact property `finished`. Trigger a workflow on `projectStarted`. Add an audience check for `finished = false` with scope **All following nodes** ahead of the delays. Record completion with `finished`. Ignore stale starts. For overlapping projects, check each project in your own app.
 - **Broadcast.** Choose a reviewed mailing list and one complete segment. Open the returned draft URL to add content, check the audience and schedule it in Loops. Keep opt-outs intact.
 
-Await each operation. Store a different opaque request key for each event and service message. Keep it within 100 characters. Retry a still-relevant request with the same key and payload within 24 hours. A 409 requires reconciliation. Store the returned response. Queued mail still needs delivery confirmation.
+Await each operation.
+
+Save a unique request key of 1 to 100 printable ASCII characters without spaces for each receipt and each event. Record the original request and outcome without credentials. If a retry is safe and still needed, reuse that key and payload within 24 hours.
+
+After a timeout, a duplicate-key `409` or an unclear error, pause retries and check the original outcome. Even a `400` can follow a queued send. A `409` only tells you the key is reserved. Never switch keys to bypass it. Keep unresolved requests for review beyond 24 hours. Key expiry does not make a resend safe.
+
+Confirm delivery separately. If a campaign request times out, check for an existing draft before creating another one.
 
 Test with mocked HTTP before connecting an account. See [the SDK](https://loops.so/docs/sdks/javascript), [workflows](https://loops.so/docs/workflows) and [campaigns](https://loops.so/docs/api-reference/examples/campaigns).
